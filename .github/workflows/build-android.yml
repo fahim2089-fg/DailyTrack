@@ -34,6 +34,15 @@ jobs:
       - name: Add Android
         run: npx cap add android
 
+      - name: Prepare app logo
+        run: |
+          mkdir -p assets
+          cp public/dailytrack-logo.png assets/icon.png
+          npm install --no-save @capacitor/assets
+
+      - name: Generate Android icons
+        run: npx capacitor-assets generate --android --assetPath assets
+
       - name: Sync Android
         run: npx cap sync android
 
